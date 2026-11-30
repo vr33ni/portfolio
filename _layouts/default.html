@@ -21,20 +21,41 @@
     <!-- 2️⃣ Meta and Page Title -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ page.title | default: site.title }}</title>
+    {% assign page_title = page.title | default: site.title %}
+    {% assign full_title = page_title | append: " · " | append: site.author %}
+    {% assign meta_description = page.description | default: site.description | strip_newlines | strip %}
+    <title>{{ full_title }}</title>
+    <meta name="description" content="{{ meta_description }}" />
+    <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/images/favicon.svg" />
+
+    <!-- Link previews (LinkedIn, Slack, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ full_title }}" />
+    <meta property="og:description" content="{{ meta_description }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta property="og:image" content="{{ '/assets/images/verena.jpg' | absolute_url }}" />
+    <meta property="og:locale" content="{{ page.lang | default: site.default_lang }}" />
+    <meta name="twitter:card" content="summary" />
 
     <!-- 3️⃣ Load Tailwind (local build) -->
     <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tailwind.css" />
   </head>
 
   <body
-    class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 font-sans"
+    class="bg-sand-50 text-volcanic-900 dark:bg-volcanic-950 dark:text-sand-100 transition-colors duration-300 font-sans"
   >
     <!-- ✅ Include navigation -->
     {% include nav.html %}
 
+    <!-- ✅ Optional header band (hero_title in front matter) -->
+    {% if page.hero_title %}{% include page-hero.html %}{% endif %}
+
     <!-- ✅ Page Content -->
-    <main class="max-w-4xl mx-auto p-6">{{ content }}</main>
+    {% if page.full_width %}
+    <main>{{ content }}</main>
+    {% else %}
+    <main class="{{ page.content_class | default: 'max-w-4xl mx-auto p-6' }}">{{ content }}</main>
+    {% endif %}
 
     <!-- ✅ Include footer -->
     {% include footer.html %}

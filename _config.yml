@@ -1,7 +1,9 @@
 title: Portfolio
+author: Verena Lechner
 description: >
   Full-stack web developer portfolio showcasing recent projects,
   programming languages, and other relevant skills and experiences.
+url: "https://vr33ni.github.io"
 baseurl: "/portfolio"
 
 exclude:
