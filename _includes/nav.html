@@ -1,108 +1,96 @@
 {% assign translations = site.pages | where: "page_id", page.page_id %}
+{% assign nav_items = "home|/,work|/work/,about|/about/,contact|/contact/" | split: "," %}
 
 <nav
-  class="bg-white dark:bg-gray-800 shadow p-4 text-blue-600 dark:text-blue-400 font-medium sticky top-0 z-10"
+  class="bg-white/90 dark:bg-volcanic-900/90 backdrop-blur border-b border-sand-200 dark:border-volcanic-700 p-4 text-volcanic-700 dark:text-sand-200 font-medium sticky top-0 z-10"
 >
-  <div class="max-w-4xl mx-auto flex justify-between items-center">
-    <!-- Mobile Hamburger -->
-    <button id="hamburger-icon" class="block md:hidden">☰</button>
+  <div class="max-w-6xl mx-auto flex justify-between items-center gap-6">
+    <!-- Name -->
+    <a
+      href="{{ site.baseurl }}{{ lang_prefix }}/"
+      class="font-display text-lg font-bold tracking-tight text-ocean-700 dark:text-ocean-300"
+    >
+      Verena Lechner
+    </a>
 
     <!-- Desktop Links -->
-    <div id="navbar" class="hidden md:flex space-x-6">
-      <a href="{{ site.baseurl }}{{ lang_prefix }}/" class="hover:underline">
-        {{ site.data.translations[site.active_lang].home }}
-      </a>
+    <div id="navbar" class="hidden md:flex space-x-6 mr-auto">
+      {% for item in nav_items %}
+      {% assign parts = item | split: "|" %}{% assign key = parts[0] %}
       <a
-        href="{{ site.baseurl }}{{ lang_prefix }}/work/"
-        class="hover:underline"
+        href="{{ site.baseurl }}{{ lang_prefix }}{{ parts[1] }}"
+        class="hover:text-ocean-600 dark:hover:text-ocean-300 transition {% if page.page_id == parts[0] %}text-ocean-700 dark:text-ocean-300 underline decoration-coral-400 decoration-2 underline-offset-8{% endif %}"
+        {% if page.page_id == parts[0] %}aria-current="page"{% endif %}
       >
-        {{ site.data.translations[site.active_lang].work }}
+        {{ site.data.translations[site.active_lang][key] }}
       </a>
-      <a
-        href="{{ site.baseurl }}{{ lang_prefix }}/about/"
-        class="hover:underline"
-      >
-        {{ site.data.translations[site.active_lang].about }}
-      </a>
-      <a
-        href="{{ site.baseurl }}{{ lang_prefix }}/contact/"
-        class="hover:underline"
-      >
-        {{ site.data.translations[site.active_lang].contact }}
-      </a>
+      {% endfor %}
     </div>
 
-    <!-- Language Switcher -->
-   {% assign current_path = page.permalink %}
+    <div class="flex items-center gap-4">
+      <!-- Language Switcher -->
+      <div class="language-switcher hidden md:flex items-center space-x-3 text-sm">
+        {% for tongue in site.languages %}
+          {% if tongue == site.active_lang %}
+            <span class="font-bold uppercase text-ocean-700 dark:text-ocean-300">{{ tongue }}</span>
+          {% else %}
+            <a
+              {% static_href %}href="{% if tongue == site.default_lang %}{{site.baseurl}}{{page.url}}{% else %}{{site.baseurl}}/{{ tongue }}{{page.url}}{% endif %}"{% endstatic_href %}
+              class="uppercase hover:text-ocean-600 dark:hover:text-ocean-300"
+            >
+              {{ tongue }}
+            </a>
+          {% endif %}
+          {% unless forloop.last %}<span class="text-volcanic-700/40 dark:text-sand-200/40">|</span>{% endunless %}
+        {% endfor %}
+      </div>
 
-<div class="language-switcher hidden md:flex items-center space-x-3">
-  {% for tongue in site.languages %}
-    {% if tongue == site.active_lang %}
-      <span class="font-bold uppercase">{{ tongue }}</span>
-    {% else %}
-      <a
-        {% static_href %}href="{% if tongue == site.default_lang %}{{site.baseurl}}{{page.url}}{% else %}{{site.baseurl}}/{{ tongue }}{{page.url}}{% endif %}"{% endstatic_href %}
-        class="uppercase hover:underline"
+      <!-- Dark Mode Toggle -->
+      <button
+        id="toggleDark"
+        class="p-2 rounded-lg hover:bg-sand-100 dark:hover:bg-volcanic-800 transition"
+        aria-label="Toggle dark mode"
       >
-        {{ tongue }}
-      </a>
-    {% endif %}
-    {% unless forloop.last %}<span class="text-gray-400">|</span>{% endunless %}
-  {% endfor %}
-</div>
-</div>
+        <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="h-5 w-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
 
-
+      <!-- Mobile Hamburger -->
+      <button
+        id="hamburger-icon"
+        class="md:hidden p-2 -mr-2 rounded-lg hover:bg-sand-100 dark:hover:bg-volcanic-800"
+        aria-label="Open menu"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
-
-<!-- Dark Mode Toggle Button -->
-<button
-  id="toggleDark"
-  class="fixed bottom-6 right-6 bg-gray-200 dark:bg-gray-700 text-sm px-3 py-1 rounded-full shadow hover:scale-110 transition"
->
-  🌓
-</button>
 
 <!-- Mobile Menu (Initially Hidden) -->
 <div
   id="mobile-menu"
-  class="hidden flex flex-col space-y-4 p-6 bg-blue-50 dark:bg-gray-800"
+  class="hidden md:hidden flex flex-col space-y-4 p-6 bg-sand-100 dark:bg-volcanic-900 border-b border-sand-200 dark:border-volcanic-700 font-medium"
 >
+  {% for item in nav_items %}
+  {% assign parts = item | split: "|" %}{% assign key = parts[0] %}
   <a
-    href="{{ site.baseurl }}{{ lang_prefix }}/"
-    class="text-blue-600 dark:text-white"
+    href="{{ site.baseurl }}{{ lang_prefix }}{{ parts[1] }}"
+    class="{% if page.page_id == parts[0] %}text-ocean-700 dark:text-ocean-300{% else %}text-volcanic-700 dark:text-sand-200{% endif %}"
   >
-    {{ site.data.translations[site.active_lang].home }}
+    {{ site.data.translations[site.active_lang][key] }}
   </a>
-  <a
-    href="{{ site.baseurl }}{{ lang_prefix }}/work/"
-    class="text-blue-600 dark:text-white"
-  >
-    {{ site.data.translations[site.active_lang].work }}
-  </a>
-  <a
-    href="{{ site.baseurl }}{{ lang_prefix }}/about/"
-    class="text-blue-600 dark:text-white"
-  >
-    {{ site.data.translations[site.active_lang].about }}
-  </a>
-  <a
-    href="{{ site.baseurl }}{{ lang_prefix }}/contact/"
-    class="text-blue-600 dark:text-white"
-  >
-    {{ site.data.translations[site.active_lang].contact }}
-  </a>
+  {% endfor %}
 
   <!-- Mobile Language Switcher -->
-<div class="language-switcher flex space-x-4 pt-4 border-t border-blue-100 dark:border-gray-700">
+  <div class="language-switcher flex space-x-4 pt-4 border-t border-sand-200 dark:border-volcanic-700 text-sm">
     {% for tongue in site.languages %}
       {% if tongue == site.active_lang %}
-        <span class="font-bold uppercase">{{ tongue }}</span>
+        <span class="font-bold uppercase text-ocean-700 dark:text-ocean-300">{{ tongue }}</span>
       {% else %}
         <a
           {% static_href %}href="{% if tongue == site.default_lang %}{{site.baseurl}}{{page.url}}{% else %}{{site.baseurl}}/{{ tongue }}{{page.url}}{% endif %}"{% endstatic_href %}
-          class="uppercase hover:underline"
+          class="uppercase text-volcanic-700 dark:text-sand-200 hover:underline"
         >
           {{ tongue }}
         </a>

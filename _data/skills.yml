@@ -1,0 +1,45 @@
+# Shown on the home page in all three languages.
+# Tool names stay in English; only group and sport names are translated.
+
+# "What I work with" cards, in display order.
+# icon: screen | server | database | pipeline | bot
+tech:
+  - icon: screen
+    name: { en: Frontend, de: Frontend, es: Frontend }
+    tools: [Vue, React, TypeScript, Stencil web components]
+
+  - icon: server
+    name: { en: Backend, de: Backend, es: Backend }
+    tools: [Go, Java (Spring Boot), Node.js, Python]
+
+  - icon: database
+    name: { en: Databases, de: Datenbanken, es: Bases de datos }
+    tools: [PostgreSQL, MySQL, Firebase]
+
+  - icon: pipeline
+    name: { en: Cloud & DevOps, de: Cloud & DevOps, es: Cloud y DevOps }
+    tools: [Docker, OpenShift, AWS, GitHub Actions, Render]
+
+  - icon: bot
+    name: { en: AI agents, de: KI-Agenten, es: Agentes de IA }
+    tools: [LangGraph, Anthropic Claude, Claude Code (skills & subagents)]
+
+# "Beyond the code" tiles, in display order.
+# icon: waves | mountain | pulse | handstand
+# color: ocean | volcanic | coral | lagoon
+sports:
+  - icon: waves
+    color: ocean
+    name: { en: Surfing, de: Surfen, es: Surf }
+
+  - icon: mountain
+    color: volcanic
+    name: { en: Bouldering, de: Bouldern, es: Boulder }
+
+  - icon: pulse
+    color: coral
+    name: { en: Gym, de: Krafttraining, es: Gimnasio }
+
+  - icon: handstand
+    color: lagoon
+    name: { en: Handstands, de: Handstand, es: Paradas de manos }

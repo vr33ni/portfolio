@@ -4,43 +4,80 @@ title: Über mich
 lang: de
 permalink: /about/
 page_id: about
+hero_title: "Über mich"
+content_class: "max-w-6xl mx-auto px-6 pt-4 pb-12"
 ---
-<h1 class="text-3xl font-bold mb-4">Über mich</h1>
 
-<div class="flex flex-col md:flex-row items-center gap-8">
-  <img
-    src="{{ site.baseurl }}/assets/images/verena.jpg"
-    alt="Me"
-    class="w-40 h-40 md:w-52 md:h-52 lg:w-64 lg:h-64 shrink-0 rounded-full shadow-lg border-4 border-blue-500 object-cover"
-  />
-
-  <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-    Ich bin eine Full-Stack-Webentwicklerin mit über 7 Jahren Erfahrung im Aufbau skalierbarer
-    Webanwendungen. Ich arbeite über den gesamten Stack — Vue, React und Stencil im
-    Frontend, Spring Boot und Go im Backend — mit solider Erfahrung in
-    CI/CD, Docker und OpenShift. Ich habe Unternehmens-Teams dabei geholfen,
-    produktionsreife Plattformen zu entwickeln, und mir liegen saubere Architektur, schnelle
-    Feedback-Schleifen und Code am Herzen, der für die Zukunft gebaut ist. Ich bin gleichermaßen
-    wohl dabei, einen PR zu reviewen, eine Pipeline zu debuggen oder bei einem neuen Feature zu pairen. Außerhalb
-    der Arbeit surfe ich, bouldere und lerne neue Sprachen — sowohl die gesprochenen als auch die programmierten.
+<!-- Intro -->
+<section class="grid md:grid-cols-[auto_1fr] gap-10 items-start mb-16">
+  <div class="relative mx-auto w-56 md:w-64">
+    <div
+      class="absolute -bottom-4 -left-4 h-32 w-32 rounded-full bg-gradient-to-b from-coral-400 to-coral-600 opacity-90"
+      aria-hidden="true"
+    ></div>
+    <img
+      src="{{ site.baseurl }}/assets/images/verena.jpg"
+      alt="Porträt von Verena Lechner"
+      width="640"
+      height="900"
+      class="relative aspect-[4/5] w-full object-cover rounded-[2rem] shadow-xl ring-8 ring-sand-50 dark:ring-volcanic-950"
+    />
+  </div>
+  <p class="text-lg md:text-xl text-volcanic-700 dark:text-sand-200/90 leading-relaxed max-w-prose">
+    Ich bin eine Full-Stack-Webentwicklerin mit über 8 Jahren Erfahrung im Aufbau skalierbarer Webanwendungen. Ich arbeite über den gesamten Stack - Vue, React und Stencil im Frontend, Spring Boot und Go im Backend - mit solider Erfahrung in CI/CD, Docker und OpenShift. Ich habe Unternehmens-Teams dabei geholfen, produktionsreife Plattformen zu entwickeln, und mir liegen saubere Architektur, schnelle Feedback-Schleifen und Code am Herzen, der für die Zukunft gebaut ist. Ich bin gleichermaßen wohl dabei, einen PR zu reviewen, eine Pipeline zu debuggen oder bei einem neuen Feature zu pairen. Außerhalb der Arbeit surfe ich, bouldere und lerne neue Sprachen - sowohl die gesprochenen als auch die programmierten.
   </p>
-</div>
+</section>
 
-<h2 class="text-2xl font-semibold mb-4">Womit ich Ihnen helfen kann:</h2>
-<ul class="list-disc list-inside space-y-2 mb-8 text-lg">
-  <li>Aufbau schneller, responsiver SPAs mit Vue/React + TypeScript</li>
-  <li>Entwicklung wiederverwendbarer Web Components mit Stencil</li>
-  <li>
-    Entwicklung sicherer und skalierbarer REST APIs (Spring/Go/Node.js) mit sauberer
-    Architektur
-  </li>
-  <li>Integration von Drittanbieter-APIs, Datenbanken und Cloud-Plattformen</li>
-  <li>Behebung von Bugs, Verbesserung der Performance und Refactoring von Legacy-Code</li>
-  <li>Zusammenarbeit mit Designern oder Teams, um Spezifikationen in die Realität umzusetzen</li>
-  <li>Einrichtung von CI/CD-Pipelines mit GitHub Actions, Docker und OpenShift</li>
-</ul>
+<!-- What I can help you with -->
+<section class="mb-16">
+  <h2 class="font-display text-3xl md:text-4xl font-bold text-volcanic-900 dark:text-sand-50 mb-8">
+    Womit ich Ihnen helfen kann:
+  </h2>
+  <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-volcanic-700 dark:text-sand-200">
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Aufbau schneller, responsiver SPAs mit Vue/React + TypeScript</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Entwicklung wiederverwendbarer Web Components mit Stencil</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Entwicklung sicherer und skalierbarer REST APIs (Spring/Go/Node.js) mit sauberer Architektur</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Integration von Drittanbieter-APIs, Datenbanken und Cloud-Plattformen</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Behebung von Bugs, Verbesserung der Performance und Refactoring von Legacy-Code</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Zusammenarbeit mit Designern oder Teams, um Spezifikationen in die Realität umzusetzen</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>CI/CD und Hosting passend zur Projektgröße - von einfachen, günstigen Setups mit GitHub Actions und Render für kleine Teams bis zu Enterprise-Pipelines mit Docker und OpenShift</span>
+      </li>
+      <li class="flex gap-3 rounded-2xl border border-sand-200 dark:border-volcanic-700 bg-white dark:bg-volcanic-800 p-5">
+        <svg class="h-5 w-5 shrink-0 mt-0.5 text-ocean-600 dark:text-ocean-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Aufsetzen von KI-Agenten-Workflows - LangGraph-Pipelines sowie Claude-Code-Skills und Subagents, zugeschnitten auf die Abläufe im Team</span>
+      </li>
+  </ul>
+</section>
 
-<p class="text-lg mb-8">
-  Ich schätze klare Kommunikation, saubere Architektur und schnelle Umsetzung — egal ob
-  ich Ihrem Team beitrete oder Ihnen dabei helfe, ein Projekt zu liefern. Lassen Sie uns sprechen.
-</p>
+<!-- Closing -->
+<section class="rounded-2xl bg-ocean-950 text-sand-50 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+  <p class="text-lg md:text-xl leading-relaxed text-ocean-100/90 flex-1">
+    Ich schätze klare Kommunikation, saubere Architektur und schnelle Umsetzung - egal ob ich Ihrem Team beitrete oder Ihnen dabei helfe, ein Projekt zu liefern. Lassen Sie uns sprechen.
+  </p>
+  <a
+    href="{{ '/contact' | relative_url }}"
+    class="self-start md:self-auto shrink-0 inline-block px-6 py-3 rounded-lg bg-coral-500 text-white font-semibold shadow-lg shadow-coral-500/25 hover:bg-coral-600 transition"
+  >
+    {{ site.data.translations[site.active_lang].contact }}
+  </a>
+</section>

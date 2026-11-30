@@ -42,13 +42,20 @@
   </head>
 
   <body
-    class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 font-sans"
+    class="bg-sand-50 text-volcanic-900 dark:bg-volcanic-950 dark:text-sand-100 transition-colors duration-300 font-sans"
   >
     <!-- ✅ Include navigation -->
     {% include nav.html %}
 
+    <!-- ✅ Optional header band (hero_title in front matter) -->
+    {% if page.hero_title %}{% include page-hero.html %}{% endif %}
+
     <!-- ✅ Page Content -->
-    <main class="max-w-4xl mx-auto p-6">{{ content }}</main>
+    {% if page.full_width %}
+    <main>{{ content }}</main>
+    {% else %}
+    <main class="{{ page.content_class | default: 'max-w-4xl mx-auto p-6' }}">{{ content }}</main>
+    {% endif %}
 
     <!-- ✅ Include footer -->
     {% include footer.html %}

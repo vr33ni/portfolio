@@ -1,0 +1,29 @@
+<!-- Page header band: set hero_title (and optionally hero_kicker, hero_intro) in a page's front matter -->
+<section class="relative overflow-hidden bg-ocean-950 text-sand-50">
+  <div class="relative max-w-6xl mx-auto px-6 pt-14 pb-24 md:pt-20 md:pb-28">
+    {% if page.hero_kicker %}
+    <p class="text-coral-300 font-semibold uppercase tracking-widest text-sm mb-3">
+      {{ page.hero_kicker }}
+    </p>
+    {% endif %}
+    <h1 class="font-display text-4xl md:text-6xl font-bold tracking-tight mb-4 max-w-3xl text-balance">
+      {{ page.hero_title }}
+    </h1>
+    {% if page.hero_intro %}
+    <p class="text-lg md:text-xl text-ocean-100/80 max-w-2xl leading-relaxed">
+      {{ page.hero_intro }}
+    </p>
+    {% endif %}
+  </div>
+  <svg
+    class="absolute bottom-0 left-0 w-full h-10 md:h-16 text-sand-50 dark:text-volcanic-950"
+    viewBox="0 0 1440 80"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M0,48 C180,80 360,16 540,32 C720,48 900,80 1080,56 C1260,32 1350,24 1440,32 L1440,80 L0,80 Z"
+      fill="currentColor"
+    />
+  </svg>
+</section>
